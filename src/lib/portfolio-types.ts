@@ -114,6 +114,6 @@ export type PortfolioCollectionName = (typeof portfolioCollectionNames)[number];
 
 export function parsePortfolioContent(value: Json): PortfolioContent | null {
   if (value === null || Array.isArray(value) || typeof value !== "object") return null;
-  if (!("profile" in value) || !value.profile || !("settings" in value) || !value.settings) return null;
+  if (!("profile" in value) || !value["profile"] || !("settings" in value) || !value["settings"]) return null;
   return value as unknown as PortfolioContent;
 }

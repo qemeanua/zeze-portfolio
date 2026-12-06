@@ -3,10 +3,9 @@ import { describe, expect, it } from "vitest";
 import { getProjectSlug } from "@/lib/project-slug";
 import type { ProjectEntry } from "@/lib/portfolio-types";
 
-const projects = [
-  { title: "North Star App", slug: "", published: true },
-  { title: "North Star App", slug: "", published: true },
-] as ProjectEntry[];
+const firstProject = { title: "North Star App", slug: "", published: true } as ProjectEntry;
+const secondProject = { title: "North Star App", slug: "", published: true } as ProjectEntry;
+const projects = [firstProject, secondProject];
 
 describe("project detail URLs", () => {
   it("creates a readable URL from a project title", () => {
@@ -18,7 +17,7 @@ describe("project detail URLs", () => {
   });
 
   it("keeps matching project titles on distinct routes", () => {
-    expect(getProjectSlug(projects[0], 0, projects)).toBe("north-star-app-1");
-    expect(getProjectSlug(projects[1], 1, projects)).toBe("north-star-app-2");
+    expect(getProjectSlug(firstProject, 0, projects)).toBe("north-star-app-1");
+    expect(getProjectSlug(secondProject, 1, projects)).toBe("north-star-app-2");
   });
 });

@@ -112,7 +112,7 @@ function Portfolio({ content }: { content: PortfolioContent }) {
 
         {show("about") && <Section id="about" eyebrow="01 · About" title={s.aboutHeadline}>
           <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]"><p className="text-lg leading-9 text-muted-foreground">{p.biography}</p>
-            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">{content.capabilities.map((c) => <article key={String(c.title)} className="rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:shadow-lg"><span className="font-mono text-xs text-rose">{String(c.number)}</span><h3 className="mt-3 editorial-title text-3xl">{String(c.title)}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{String(c.description)}</p></article>)}</div></div>
+            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">{content.capabilities.map((c) => <article key={String(c["title"])} className="rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:shadow-lg"><span className="font-mono text-xs text-rose">{String(c["number"])}</span><h3 className="mt-3 editorial-title text-3xl">{String(c["title"])}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{String(c["description"])}</p></article>)}</div></div>
         </Section>}
 
         {show("experience") && <Section id="experience" eyebrow="02 · Experience" title="Experience shaped by curiosity and craft.">

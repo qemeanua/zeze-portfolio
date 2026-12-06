@@ -126,13 +126,32 @@ function AdminPage() {
   </main>;
 }
 
+type PortfolioUser = {
+  user_id: string;
+  email: string;
+  email_confirmed_at: string | null;
+  created_at: string | null;
+  last_sign_in_at: string | null;
+  is_admin: boolean;
+  has_invite: boolean;
+};
+
+type PortfolioAdminRpcResult<T> = { data: T | null; error: { message: string } | null };
+type PortfolioAdminRpcClient = {
+  rpc(functionName: "list_portfolio_users"): PromiseLike<PortfolioAdminRpcResult<PortfolioUser[]>>;
+  rpc(
+    functionName: "invite_portfolio_admin",
+    args: { target_email: string },
+  ): PromiseLike<PortfolioAdminRpcResult<unknown>>;
+};
+const portfolioAdminRpc = supabase as unknown as PortfolioAdminRpcClient;
+
 async function fetchPortfolioUsers() {
-  const { data, error } = await supabase.rpc("list_portfolio_users");
+  const { data, error } = await portfolioAdminRpc.rpc("list_portfolio_users");
   if (error) throw error;
   return data ?? [];
 }
 
-type PortfolioUser = Awaited<ReturnType<typeof fetchPortfolioUsers>>[number];
 const EMPTY_PORTFOLIO_USERS: PortfolioUser[] = [];
 
 function EditorAccessForm() {
@@ -151,7 +170,7 @@ function EditorAccessForm() {
     const normalizedEmail = targetEmail.trim().toLowerCase();
     setGrantingEmail(normalizedEmail);
     try {
-      const { error } = await supabase.rpc("invite_portfolio_admin", { target_email: normalizedEmail });
+      const { error } = await portfolioAdminRpc.rpc("invite_portfolio_admin", { target_email: normalizedEmail });
       if (error) throw error;
       await queryClient.invalidateQueries({ queryKey: ["portfolio-users"] });
       toast.success("Access is enabled for confirmed accounts; new accounts get access after email confirmation.");

@@ -7,6 +7,18 @@ import { getProjectSlug } from "@/lib/project-slug";
 import type { ProjectEntry } from "@/lib/portfolio-types";
 
 export const Route = createFileRoute("/projects/$slug")({
+  loader: async ({ params }) => {
+    const content = await getPublishedPortfolio();
+    if (!content) throw notFound();
+    const index = content.projects.findIndex(
+      (project, projectIndex) =>
+        project.published &&
+        getProjectSlug(project, projectIndex, content.projects) === params.slug,
+    );
+    const project = content.projects[index];
+    if (!project) throw notFound();
+    return { project };
+  },
   head: ({ loaderData }) => {
     const title = loaderData?.project.title ?? "Project details";
     const description =
@@ -23,19 +35,9 @@ export const Route = createFileRoute("/projects/$slug")({
       ],
     };
   },
-  loader: async ({ params }) => {
-    const content = await getPublishedPortfolio();
-    if (!content) throw notFound();
-    const index = content.projects.findIndex(
-      (project, projectIndex) =>
-        project.published &&
-        getProjectSlug(project, projectIndex, content.projects) === params.slug,
-    );
-    const project = content.projects[index];
-    if (!project) throw notFound();
-    return { project };
-  },
   component: ProjectDetailsPage,
+  errorComponent: () => <main className="grid min-h-screen place-items-center bg-background px-5 text-muted-foreground">Project details could not be loaded.</main>,
+  notFoundComponent: () => <main className="grid min-h-screen place-items-center bg-background px-5 text-muted-foreground">This project could not be found.</main>,
 });
 
 function ProjectDetailsPage() {
