@@ -8,6 +8,13 @@
       "when": 1794386234001,
       "tag": "0000_secure_portfolio_cms_and_cv_content",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796518186007,
+      "tag": "0001_restrict_role_checks_and_media_listing",
+      "breakpoints": true
     }
   ]
 }
