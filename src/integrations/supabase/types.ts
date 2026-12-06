@@ -16,21 +16,22 @@ export type Database = {
     Tables: {
       portfolio_content: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           id: string
           published: boolean
           singleton: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           id?: string
           published?: boolean
           singleton?: boolean
           updated_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           id?: string
           published?: boolean
           singleton?: boolean
@@ -45,6 +46,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -65,6 +67,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -88,24 +91,6 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
-      }
-      invite_portfolio_admin: {
-        Args: {
-          target_email: string
-        }
-        Returns: undefined
-      }
-      list_portfolio_users: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          created_at: string | null
-          email: string
-          email_confirmed_at: string | null
-          has_invite: boolean
-          is_admin: boolean
-          last_sign_in_at: string | null
-          user_id: string
-        }[]
       }
     }
     Enums: {
